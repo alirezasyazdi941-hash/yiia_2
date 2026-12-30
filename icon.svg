@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2F2F2"/>
+      <stop offset="50%" stop-color="#9A9A9A"/>
+      <stop offset="100%" stop-color="#8ABEFF"/>
+    </linearGradient>
+    <radialGradient id="ambient" cx="50%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#8ABEFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#030303" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="#030303"/>
+  <rect width="512" height="512" fill="url(#ambient)"/>
+  <rect x="44" y="44" width="424" height="424" rx="28" fill="none" stroke="#1D1D1D" stroke-width="2"/>
+  <circle cx="256" cy="256" r="132" fill="none" stroke="#262626" stroke-width="2"/>
+  <circle cx="256" cy="256" r="88" fill="none" stroke="url(#chrome)" stroke-width="3" stroke-dasharray="180 42"/>
+  <line x1="256" y1="96" x2="256" y2="168" stroke="#8ABEFF" stroke-width="3"/>
+  <line x1="256" y1="344" x2="256" y2="416" stroke="#4D4D4D" stroke-width="2"/>
+  <line x1="96" y1="256" x2="168" y2="256" stroke="#4D4D4D" stroke-width="2"/>
+  <line x1="344" y1="256" x2="416" y2="256" stroke="#8ABEFF" stroke-width="3"/>
+  <polygon points="256,196 308,256 256,316 204,256" fill="none" stroke="#F2F2F2" stroke-width="4"/>
+  <circle cx="256" cy="256" r="14" fill="#8ABEFF"/>
+</svg>

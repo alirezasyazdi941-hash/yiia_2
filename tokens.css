@@ -1,0 +1,186 @@
+/* YIIA — Design Tokens (Jet Black Direction v0.1) */
+
+:root {
+  /* Core Surfaces */
+  --bg-void: #030303;
+  --bg-surface-1: #090909;
+  --bg-surface-2: #101010;
+  --bg-surface-3: #161616;
+  --bg-elevated: #0d0d0d;
+  --bg-overlay: rgba(3, 3, 3, 0.84);
+
+  /* Graphite Separators & Hairlines */
+  --border-hairline: #1d1d1d;
+  --border-subtle: #252525;
+  --border-chrome: rgba(242, 242, 242, 0.14);
+  --border-chrome-strong: rgba(242, 242, 242, 0.26);
+
+  /* Ink & Contrast */
+  --text-primary: #f2f2f2;
+  --text-secondary: #858585;
+  --text-tertiary: #6e6e6e;
+  --text-inverse: #030303;
+
+  /* Restrained Electric-Blue Accent */
+  --accent: #8abeff;
+  --accent-strong: #a7ceff;
+  --accent-dim: rgba(138, 190, 255, 0.1);
+  --accent-border: rgba(138, 190, 255, 0.34);
+
+  /* Semantic Text Tones (paired with explicit text labels — never hue-only) */
+  --tone-supported: #8ce3b4;
+  --tone-partial: #e8c97a;
+  --tone-contradicted: #e58d8d;
+  --tone-outdated: #b5a38e;
+  --tone-neutral: #9a9a9a;
+
+  /* Liquid Chrome Highlight */
+  --chrome-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  --ambient-top: radial-gradient(
+    900px 360px at 50% -140px,
+    rgba(138, 190, 255, 0.075),
+    rgba(3, 3, 3, 0) 70%
+  );
+
+  /* Typography */
+  --font-en: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font-fa: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  --font-sans: var(--font-en);
+  --font-mono: ui-monospace, "SF Mono", "IBM Plex Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Radii (minimal instrument geometry) */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-med: 200ms;
+
+  /* Layout Dimensions */
+  --rail-width: 232px;
+  --topbar-height: 52px;
+  --mobile-nav-height: 58px;
+}
+
+html[dir="rtl"] {
+  --font-sans: var(--font-fa);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: 0.008em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+  overflow-x: hidden;
+  color-scheme: dark;
+}
+
+html[dir="rtl"] body {
+  letter-spacing: 0;
+  line-height: 1.72;
+}
+
+body {
+  background-image: var(--ambient-top);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Subtle Jet Black Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242424;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #363636;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
