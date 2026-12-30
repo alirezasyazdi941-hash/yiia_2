@@ -18,7 +18,8 @@ const messages = load();
 let busy = false;
 let status = '';
 let target = null;
-let draft = '';
+// پرسشی که از دکمهٔ شناور آمده (?ask=) فقط در کادر گذاشته می‌شود؛ ارسال با خودِ کاربر است.
+let draft = (new URLSearchParams(location.search).get('ask') || '').slice(0, 300);
 
 function persist() {
   try {
