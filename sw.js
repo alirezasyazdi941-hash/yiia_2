@@ -1,5 +1,5 @@
 /* YIIA Service Worker — Offline-First Shell & Safe Asset Caching */
-const CACHE_NAME = 'yiia-shell-v0.3.0';
+const CACHE_NAME = 'yiia-shell-v0.4.0';
 const SHELL_ASSETS = [
   './',
   './activityView.js',
@@ -13,6 +13,8 @@ const SHELL_ASSETS = [
   './fusion.js',
   './semantic.js',
   './textrank.js',
+  './chatEngine.js',
+  './chatView.js',
   './lmFactory.js',
   './yazdiLocal.js',
   './llm-worker.js',

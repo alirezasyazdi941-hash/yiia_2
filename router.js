@@ -2,6 +2,7 @@
 
 export const ROUTES = [
   'intelligence',
+  'chat',
   'search',
   'agent',
   'explorer',

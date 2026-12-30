@@ -12,6 +12,7 @@ import { openModal } from './toast.js';
 
 const ALL_NAV = [
   { id: 'intelligence', key: 'nav.intelligence', icon: ICONS.intelligence },
+  { id: 'chat', key: 'nav.chat', icon: ICONS.chat },
   { id: 'search', key: 'nav.search', icon: ICONS.search },
   { id: 'agent', key: 'nav.agent', icon: ICONS.agent },
   { id: 'explorer', key: 'nav.explorer', icon: ICONS.explorer },
@@ -21,10 +22,11 @@ const ALL_NAV = [
   { id: 'settings', key: 'nav.settings', icon: ICONS.settings }
 ];
 
-const MOBILE_PRIMARY = ['intelligence', 'search', 'agent', 'library'];
+const MOBILE_PRIMARY = ['intelligence', 'chat', 'search', 'agent'];
 
 const viewLoaders = {
   intelligence: () => import('./intelligenceView.js').then((m) => m.renderIntelligenceView),
+  chat: () => import('./chatView.js').then((m) => m.renderChatView),
   search: () => import('./searchView.js').then((m) => m.renderSearchView),
   agent: () => import('./agentView.js').then((m) => m.renderAgentView),
   explorer: () => import('./explorerView.js').then((m) => m.renderExplorerView),

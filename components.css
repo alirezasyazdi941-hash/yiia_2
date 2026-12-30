@@ -618,3 +618,14 @@ html[dir="rtl"] .command-headline {
 .prompt-link:hover {
   color: var(--accent);
 }
+
+/* Chat */
+.chat-log { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.chat-msg { max-width: 92%; padding: 10px 14px; border: 1px solid var(--border-hairline); border-radius: 14px; line-height: 1.9; overflow-wrap: anywhere; }
+.chat-msg p { margin: 4px 0; }
+.chat-user { align-self: flex-start; background: var(--bg-surface-1); }
+.chat-bot { align-self: flex-end; }
+.chat-label { font-size: 12px; color: var(--text-secondary); }
+.chat-form { display: flex; gap: 8px; scroll-margin-bottom: 90px; }
+.chat-input { flex: 1; min-width: 0; font-size: 16px; }
+.chat-form > .btn { width: auto; flex: 0 0 auto; }

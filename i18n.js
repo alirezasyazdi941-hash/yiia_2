@@ -7,6 +7,7 @@ const MESSAGES = {
     version: 'v0.1',
     nav: {
       intelligence: 'Intelligence',
+      chat: 'Chat',
       search: 'Live Search',
       agent: 'Research Agent',
       explorer: 'Knowledge Explorer',
@@ -21,7 +22,7 @@ const MESSAGES = {
       fusion: 'LIVE WEB',
       offline: 'OFFLINE',
       onlineBrowser: 'BROWSER ONLINE',
-      localOnly: 'LOCAL MOCK ADAPTER',
+      localOnly: 'ON-DEVICE MODEL',
       notConnected: 'NOT CONNECTED',
       configured: 'ENDPOINT CONFIGURED'
     },
@@ -194,6 +195,7 @@ const MESSAGES = {
     version: 'v0.1',
     nav: {
       intelligence: 'مرکز هوش',
+      chat: 'گفت‌وگو',
       search: 'جستجوی زنده',
       agent: 'عامل پژوهش',
       explorer: 'کاوشگر دانش',
@@ -208,7 +210,7 @@ const MESSAGES = {
       fusion: 'وب زنده',
       offline: 'آفلاین',
       onlineBrowser: 'مرورگر آنلاین',
-      localOnly: 'آداپتور محلی شبیه‌سازی‌شده',
+      localOnly: 'مدل روی دستگاه',
       notConnected: 'متصل نیست',
       configured: 'نقطه پایانی تنظیم شده'
     },
