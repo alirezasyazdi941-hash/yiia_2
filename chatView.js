@@ -38,6 +38,8 @@ function bubble(m) {
     })
     .join('');
   return `<div class="chat-msg chat-bot">
+    ${m.understood ? `<div class="chat-label" dir="auto">منظورت را این‌طور فهمیدم: ${escapeHtml(m.understood)}</div>` : ''}
+    ${m.recall ? `<div class="chat-label">پرسش‌های قبلی شما</div><p dir="auto" style="white-space:pre-wrap">${escapeHtml(m.recall)}</p>` : ''}
     ${evidence ? `<div class="chat-label">از منابع (نقل مستقیم)</div>${evidence}` : ''}
     ${m.model ? `<div class="chat-label">Yazdi LM از حافظهٔ خودش (بدون استناد؛ بررسی کنید)</div><p dir="auto">${escapeHtml(m.model)}</p>` : ''}
     ${m.note ? `<p class="tone-partial">${escapeHtml(m.note)}</p>` : ''}
@@ -49,7 +51,7 @@ function draw(store) {
   if (!box?.isConnected || store.activeRoute !== 'chat') return;
   box.innerHTML = `
     <div class="chat-log" aria-live="polite">
-      ${messages.length ? messages.map(bubble).join('') : '<p class="section-subtitle">پرسشت را بنویس. منابع وب را می‌گردم و مدل Yazdi LM هم جواب می‌دهد. هر پرسش را کامل بنویس؛ پیام‌های قبلی را در نظر نمی‌گیرم.</p>'}
+      ${messages.length ? messages.map(bubble).join('') : '<p class="section-subtitle">پرسشت را بنویس. منابع وب را می‌گردم و مدل Yazdi LM هم جواب می‌دهد. موضوع گفت‌وگو را به خاطر می‌سپارم؛ مثلاً بعد از «دزفول کجاست؟» بپرس «جمعیتش چقدر است؟».</p>'}
       ${busy ? `<div class="chat-msg chat-bot chat-label">${escapeHtml(status)}</div>` : ''}
     </div>
     <form class="chat-form">
@@ -71,6 +73,7 @@ function draw(store) {
     draft = '';
     busy = true;
     status = 'در حال فکر کردن…';
+    const history = messages.slice();
     messages.push({ role: 'user', text });
     draw(store);
     scrollDown();
@@ -78,6 +81,7 @@ function draw(store) {
       const reply = await chatReply(text, {
         prefs: store.prefs,
         sources: store.sources,
+        history,
         onStatus: (s) => { status = s; draw(store); }
       });
       messages.push({ role: 'bot', ...reply });
