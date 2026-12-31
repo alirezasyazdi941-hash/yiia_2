@@ -1,5 +1,5 @@
 /* YIIA Service Worker — Offline-First Shell & Safe Asset Caching */
-const CACHE_NAME = 'yiia-shell-v0.5.0';
+const CACHE_NAME = 'yiia-shell-v0.6.0';
 const SHELL_ASSETS = [
   './',
   './activityView.js',
@@ -41,6 +41,8 @@ const SHELL_ASSETS = [
   './researchAgent.js',
   './responsive.css',
   './router.js',
+  './remindersView.js',
+  './ics.js',
   './searchView.js',
   './security.js',
   './seed.js',
@@ -78,6 +80,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  if (url.pathname.endsWith('/watch-feed.json')) return;
 
   // Never cache arbitrary cross-origin API calls; let them fail honestly when offline
   if (url.origin !== self.location.origin) {
@@ -137,4 +140,19 @@ self.addEventListener('fetch', (event) => {
       return cached || fetchPromise;
     })
   );
+});
+
+self.addEventListener('push', (event) => {
+  let data = {};
+  try { data = event.data.json(); } catch { /* show a generic notice */ }
+  event.waitUntil(
+    self.registration.showNotification(data.title || 'YIIA', {
+      body: data.body || '', icon: './pwa-192x192.png', dir: 'rtl', data: { url: data.url }
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow(event.notification.data?.url || './#/reminders'));
 });

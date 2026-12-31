@@ -9,7 +9,8 @@ export const ROUTES = [
   'evidence',
   'library',
   'activity',
-  'settings'
+  'settings',
+  'reminders'
 ];
 
 export function readRouteFromHash() {

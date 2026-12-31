@@ -19,6 +19,7 @@ const ALL_NAV = [
   { id: 'evidence', key: 'nav.evidence', icon: ICONS.evidence },
   { id: 'library', key: 'nav.library', icon: ICONS.library },
   { id: 'activity', key: 'nav.activity', icon: ICONS.activity },
+  { id: 'reminders', key: 'nav.reminders', icon: ICONS.activity },
   { id: 'settings', key: 'nav.settings', icon: ICONS.settings }
 ];
 
@@ -33,6 +34,7 @@ const viewLoaders = {
   evidence: () => import('./evidenceView.js').then((m) => m.renderEvidenceView),
   library: () => import('./libraryView.js').then((m) => m.renderLibraryView),
   activity: () => import('./activityView.js').then((m) => m.renderActivityView),
+  reminders: () => import('./remindersView.js').then((m) => m.renderRemindersView),
   settings: () => import('./settingsView.js').then((m) => m.renderSettingsView)
 };
 

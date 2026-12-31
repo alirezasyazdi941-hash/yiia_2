@@ -14,6 +14,7 @@ const MESSAGES = {
       evidence: 'Evidence Lab',
       library: 'Source Library',
       activity: 'Agent Activity',
+      reminders: 'Reminders & Watch',
       settings: 'Settings',
       more: 'More'
     },
@@ -202,6 +203,7 @@ const MESSAGES = {
       evidence: 'آزمایشگاه شواهد',
       library: 'کتابخانه منابع',
       activity: 'فعالیت عامل',
+      reminders: 'یادآور و دیده‌بان',
       settings: 'تنظیمات',
       more: 'بیشتر'
     },
