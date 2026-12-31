@@ -1,5 +1,5 @@
 /* YIIA Service Worker — Offline-First Shell & Safe Asset Caching */
-const CACHE_NAME = 'yiia-shell-v0.6.0';
+const CACHE_NAME = 'yiia-shell-v0.6.1';
 const SHELL_ASSETS = [
   './',
   './activityView.js',

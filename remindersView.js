@@ -68,12 +68,12 @@ export function renderRemindersView(box) {
       <div style="${row}">
         <input class="input" id="r-title" placeholder="عنوان">
         <select class="select" id="r-day"><option value="">یک‌بار (تاریخ را بده)</option>${DAY_NAMES.map((n, i) => `<option value="${i}">هر ${n}</option>`).join('')}</select>
-        <input class="input" type="date" id="r-date">
-        <input class="input" type="time" id="r-start">
+        <label style="display:flex;flex-direction:column;width:100%;">تاریخ (فقط برای یک‌بار) <input class="input" type="date" id="r-date" style="display:block;width:100%;min-width:0;min-height:44px;"></label>
+        <label style="display:flex;flex-direction:column;width:100%;">ساعت شروع <input class="input" type="time" id="r-start" style="display:block;width:100%;min-width:0;min-height:44px;"></label>
         <button type="button" class="btn btn-sm" id="r-add">افزودن</button>
       </div>
       <div style="${row}">
-        <label>پایان ترم (اختیاری) <input class="input" type="date" id="r-until" value="${e(d.until)}"></label>
+        <label style="display:flex;flex-direction:column;width:100%;">پایان ترم (اختیاری) <input class="input" type="date" style="display:block;width:100%;min-width:0;min-height:44px;" id="r-until" value="${e(d.until)}"></label>
         <button type="button" class="btn btn-accent-outline" id="r-ics">ساخت فایل تقویم</button>
       </div>
     </div>
